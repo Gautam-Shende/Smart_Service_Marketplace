@@ -1,10 +1,7 @@
-// Importing User model to interact with users collection in database
 import User from "../models/User.js";
 
-// Importing jsonwebtoken package to create and verify JWT tokens
 import jwt from "jsonwebtoken";
 
-// Function to generate JWT token using user ID
 const generateToken = (id) => {
   // Creating a token with user id and setting expiry to 7 days
   return jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: "7d" });
