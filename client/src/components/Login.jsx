@@ -3,13 +3,13 @@ import { Link, useNavigate } from "react-router-dom"
 import API from "../services/api"
 import toast from "react-hot-toast"
 import Navbar from "./Navbar"
-import { FaEye, FaEyeDropper, FaEyeSlash, FaRegEye } from "react-icons/fa"
+import { FaEye, FaEyeSlash } from "react-icons/fa"
 
 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [show , setisShow] = useState(false);
+  const [show , setisShow] = useState(true);
   const navigate = useNavigate();
 
   const login = async () => {
