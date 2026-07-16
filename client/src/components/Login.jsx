@@ -1,33 +1,19 @@
-// Importing React useState hook for state management
-import { useState } from "react";
+import { useState } from "react"
+import { Link, useNavigate } from "react-router-dom"
+import API from "../services/api"
+import toast from "react-hot-toast"
+import Navbar from "./Navbar"
+import { FaEye, FaEyeDropper, FaEyeSlash, FaRegEye } from "react-icons/fa"
 
-// Importing Link and useNavigate from react-router-dom for routing
-import { Link, useNavigate } from "react-router-dom";
 
-// Importing API helper to make HTTP requests
-import API from "../services/api";
-
-// Importing toast notifications
-import toast from "react-hot-toast";
-
-// Importing Navbar component
-import Navbar from "./Navbar";
-
-// Login page component
 const Login = () => {
-  // State to store email input
   const [email, setEmail] = useState("");
-
-  // State to store password input
   const [password, setPassword] = useState("");
-
-  // Navigation hook to redirect after login
+  const [show , setisShow] = useState(false);
   const navigate = useNavigate();
 
-  // Function to handle login
   const login = async () => {
     try {
-      // Sending login request to backend
       const res = await API.post("/auth/login", { email, password });
       const { token, user } = res.data;
 
@@ -36,17 +22,14 @@ const Login = () => {
       localStorage.setItem("role", user.role);
       localStorage.setItem("username", user.name);
 
-      // Show success message
       toast.success("Login successful");
 
-      // Redirect user based on role
       if (user.role === "provider") {
         navigate("/provider-dashboard");
       } else {
         navigate("/user-dashboard");
       }
     } catch (err) {
-      // Show error if credentials are invalid
       toast.error("Invalid credentials");
     }
   };
@@ -89,12 +72,13 @@ const Login = () => {
                 Password
               </label>
               <input
-                type="password"
+                type={show ? 'password' : 'text'}
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
                 placeholder="Enter your password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
+              <button className="relative bottom-8.5 left-88" onClick={() => setisShow(!show)}>{show ? (<FaEye />) : (<FaEyeSlash />)}</button>
             </div>
           </div>
 
